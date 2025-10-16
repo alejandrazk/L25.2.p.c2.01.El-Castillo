@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL CASTILLO - Control de Productos</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        /* Estilos básicos para la demo */
+        body { font-family: sans-serif; }
+        section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        label { display: block; margin-bottom: 5px; }
+        input { margin-bottom: 10px; padding: 5px; border: 1px solid #ddd; }
+        button { padding: 8px 15px; margin-right: 10px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #eee; padding: 8px; text-align: left; }
+        .divBotones { margin-top: 15px; }
+        .divSalida { border: 1px solid #eee; padding: 10px; margin-top: 10px; }
+        .colCurrency { text-align: right; }
+    </style>
+</head>
+
+<body>
+    <h2>EL CASTILLO</h2>
+
+    <section id="productoForm" hidden>
+        <h3 style="width: 250px;">Registrar <span id="productoForm_lblTipo"></span></h3>
+        <label>Código: (Número)
+            <input type="number" id="productoForm_inCodigo" placeholder="Ej: 11"></input>
+        </label>
+        <label>Proveedor: (1=Nacional, 2=Importado)
+            <input type="number" id="productoForm_inProveedor" placeholder="Ej: 1 o 2"></input>
+        </label>
+        <label>Costo Base: ($)
+            <input type="number" id="productoForm_inCostoBase" placeholder="Ej: 10.00"></input>
+        </label>
+
+        <label hidden id="productoForm_divInBateria">A Batería: (SI/NO)
+            <input type="text" id="productoForm_inBateria" placeholder="SI o NO"></input>
+        </label>
+        
+        <label hidden id="productoForm_divInColor">Color: (1=Verde, 2=Rojo, 3=Azul)
+            <input type="number" id="productoForm_inColor" placeholder="Ej: 2"></input>
+        </label>
+        
+        <div>
+            <button id="productoForm_btAceptarJuguete" hidden>Aceptar Juguete</button>
+            <button id="productoForm_btAceptarDecoracion" hidden>Aceptar Decoración</button>
+            
+            <button id="productoForm_btCancelar">Cancelar</button>
+        </div>
+    </section>
+
+    <section id="mainForm">
+        <h3>Productos Procesados</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Tipo</th>
+                    <th>Proveedor</th>
+                    <th>Costo Base</th>
+                    <th>Inc. (%)</th>
+                    <th>Incremento ($)</th>
+                    <th>PVP ($)</th>
+                    <th>Esp.</th>
+                </tr>
+            </thead>
+            <tbody id="mainForm_dataProductos">
+                </tbody>
+        </table>
+
+        <div class="divBotones">
+            <button id="mainForm_btAgregarJuguete">+Registrar Juguete</button>
+            <button id="mainForm_btAgregarDecoracion">+Registrar Decoración</button>
+        </div>
+
+        <h3>Estadísticas de la Tienda</h3>
+        <div class="divSalida">
+            <label>Ganancia Acumulada Nacional: $
+                <span id="mainForm_lblGananciaNac">0.00</span>
+            </label>
+            <label>Total de Productos:
+                <span id="mainForm_lblCantidadProductos">0</span>
+            </label>
+            <label>Porcentaje de Productos Importados:
+                <span id="mainForm_lblPorcentajeImportados">0.00</span>%
+            </label>
+            <label>Total de Ventas Acumulado: $
+                <span id="mainForm_lblTotalVentas">0.00</span>
+            </label>
+        </div>
+    </section>
+
+    <script type="module">
+        // Importa la clase principal (Cl_index.js) que orquesta el MVC
+        import Cl_index from "./dist/Cl_index.js";
+        new Cl_index()
+    </script>
+</body>
+
+</html>
